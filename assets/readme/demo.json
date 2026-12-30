@@ -1,0 +1,23 @@
+{
+  "name": "github-radar",
+  "about": "Research public GitHub repositories with current, cited evidence",
+  "folder": "~/my-project",
+  "alt": "Animated terminal demo of the report modes of the github-research skill, then the command /github-research hidden --language Ruby --stars-under 500 --limit 3 being typed",
+  "events": [
+    { "say": "One command, with a mode after it:" },
+    { "table": { "columns": ["After /github-research", "What you get"], "rows": [
+      ["(nothing)", "5 popular, 5 rising and 5 hidden projects"],
+      ["trending", "Currently popular projects"],
+      ["rising", "Projects gaining stars in the period"],
+      ["hidden", "Useful projects with few stars"],
+      ["topic <query>", "Matches for a topic"],
+      ["alternatives <target>", "Substitutes and migration costs"],
+      ["compare <repositories>", "Named projects side by side"],
+      ["deep owner/repo", "One repository in depth"],
+      ["stack <technologies>", "Tools that fit your stack"],
+      ["weekly", "Digest of the past week"]
+    ] } },
+    { "type": "/github-research hidden --language Ruby --stars-under 500 --limit 3",
+      "menu": [{ "name": "/github-research", "description": "Research public GitHub repositories with cited evidence" }] }
+  ]
+}

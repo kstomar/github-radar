@@ -1,32 +1,86 @@
+<p align="center">
+  <img src="assets/readme/hero.svg" width="1200" alt="A robot, a fox and a drone carry your question past untrusted pages, duplicate listings, misleading star counts, blocked sources and unsupported claims. It arrives as a report with ranked picks, dated sources and stated gaps." />
+</p>
+
+<div align="center">
+
 # GitHub Radar
 
-Find a project worth trying, check why it is gaining attention, or compare two libraries before adopting one. GitHub Radar runs inside Codex using Markdown instructions and public web research. It needs no SDK, service or additional API key.
+**A research skill for Codex and Claude Code that finds, checks and compares public GitHub projects, and backs its answers with dated, linked evidence.**
 
-## Ask your first question
+[Quick start](#quick-start) · [Install](#install) · [How to use](#how-to-use) · [Options](#options) · [How it works](#how-it-works) · [Troubleshooting](#troubleshooting)
 
-Open this checkout in **Codex** and start a new chat. The skill is already in the project. Select `$github-research` and send this prompt in the chat.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-```text
-$github-research hidden --language Ruby --stars-under 500 --limit 3
-```
+</div>
 
-For **Claude Code**, follow the [installation steps](#installation) first. Then start a new Claude Code session and try the same request with a slash.
+## What it does
 
-```text
-/github-research hidden --language Ruby --stars-under 500 --limit 3
-```
+- **Finds projects worth trying**: popular ones, fast-growing ones and useful ones with few stars.
+- **Checks why a project is gaining attention**, using dated star counts instead of lifetime totals.
+- **Compares libraries before you adopt one**, or suggests alternatives with their migration costs.
+- **Shows its evidence**: links and dates sit next to the claims, and anything it could not check is marked unknown.
+- **Runs inside the app you already use.** It is a set of Markdown instructions plus public web research, with no SDK, service or additional API key.
 
-The answer appears in the conversation where you asked. Look for repository links, evidence, and caveats. Continue in the same chat without repeating the command.
+## See it in action
 
-> Which of these libraries works with Rails and PostgreSQL? Show me the evidence and flag any extra services I would need.
+<p align="center">
+  <img src="assets/readme/demo.svg" width="900" alt="Animated terminal demo of the report modes of the github-research skill, then the command /github-research hidden --language Ruby --stars-under 500 --limit 3 being typed" />
+</p>
 
-The two apps share the skill instructions. Each keeps its own conversation history.
+There is one command. Type `/github-research` in Claude Code or `$github-research` in Codex, then a mode:
 
-**Compatibility.** Codex detected the project skill, and a manual GitHub-only comparison was tested. Full six-source research and Claude Code execution remain unverified. The skill includes delegation instructions for both apps and falls back to sequential research when delegation is unavailable.
+| Mode | What you get |
+| --- | --- |
+| (nothing) | 5 popular, 5 rising and 5 hidden projects, with up to 3 recommendations |
+| `trending` | Currently popular projects |
+| `rising` | Projects gaining stars in the chosen period |
+| `hidden` | Useful projects with few stars |
+| `topic <query>` | Projects matching a topic or use case |
+| `alternatives <target>` | Substitutes, missing features and migration costs |
+| `compare <repositories>` | Named projects side by side |
+| `deep owner/repo` | One repository in depth |
+| `stack <technologies>` | Tools that fit your technology choices, with integration risks |
+| `weekly` | A one-time digest of the past week. It does not schedule future runs |
 
-## Installation
+Lists can be shorter when there is not enough evidence to fill them.
 
-Run the shell snippets from the GitHub Radar repository root on macOS or Linux. Choose one scope for each app. The links point to this checkout, so keep it in place. A linked skill picks up changes when the checkout is updated.
+## Quick start
+
+You need Codex or Claude Code with web access, and Git. The install scripts are for macOS or Linux.
+
+1. Get the project:
+
+   ```sh
+   git clone https://github.com/kstomar/github-radar.git
+   cd github-radar
+   ```
+
+2. Make the skill available:
+   - **Codex:** nothing to install. The skill is already in this folder.
+   - **Claude Code:** run one of the [install scripts](#install) first.
+
+3. Open this folder in the app, start a new chat and send a first question.
+
+   Codex:
+
+   ```text
+   $github-research hidden --language Ruby --stars-under 500 --limit 3
+   ```
+
+   Claude Code:
+
+   ```text
+   /github-research hidden --language Ruby --stars-under 500 --limit 3
+   ```
+
+The answer appears in the same chat. Look for repository links, evidence and caveats.
+
+> **Compatibility.** Codex detected the project skill, and a manual GitHub-only comparison was tested. Full six-source research and Claude Code execution remain unverified.
+
+## Install
+
+The scripts link the skill to this checkout instead of copying it, so keep the folder in place. Run them from the GitHub Radar repository root. Choose one scope for each app:
 
 | App | One project | All projects |
 | --- | --- | --- |
@@ -35,7 +89,7 @@ Run the shell snippets from the GitHub Radar repository root on macOS or Linux. 
 
 ### All projects
 
-Paste this block into your terminal to link both apps. To install for just one app, remove the other directory from the `for` line.
+This links both apps. To install for just one, remove the other directory from the `for` line.
 
 ```sh
 source_dir="$PWD/.agents/skills/github-research"
@@ -54,7 +108,7 @@ done
 
 ### One project
 
-Codex needs no setup in this checkout. To enable Claude Code here, run the following block. To use another project, set `project` to its absolute path instead of `$PWD`. For Codex in another project, change `.claude/skills` to `.agents/skills`.
+Codex needs no setup in this checkout. This block enables Claude Code here. For another project, set `project` to its absolute path instead of `$PWD`. For Codex in another project, also change `.claude/skills` to `.agents/skills`.
 
 ```sh
 project="$PWD"
@@ -70,63 +124,132 @@ else
 fi
 ```
 
-This creates a local link. Keep machine-specific links out of shared commits.
+The link contains a path from your computer. Do not commit it to a shared repository.
 
-## More chat examples
+### Check, update or uninstall
 
-Use `$github-research` in Codex or `/github-research` in Claude Code. Send one prompt at a time.
+The scripts print nothing when they succeed. To check an all-projects install, list the files through the link. You should see `SKILL.md`, `agents` and `references`:
 
-```text
-$github-research trending --limit 5 --depth quick
-$github-research Find alternatives to Sidekiq that run with PostgreSQL.
-$github-research rising --period 7d --limit 5 --sort growth
-$github-research compare rails/solid_queue sidekiq/sidekiq --depth deep
-$github-research deep obra/superpowers
+```sh
+ls ~/.claude/skills/github-research/
 ```
 
+To update, pull the latest version. Linked skills pick up the change:
+
+```sh
+git pull
+```
+
+To uninstall, remove the links. This does not delete the checkout:
+
+```sh
+rm ~/.agents/skills/github-research
+rm ~/.claude/skills/github-research
+```
+
+For a one-project install, remove `.claude/skills/github-research` in that project instead.
+
+## How to use
+
+The examples use the Claude Code form. In Codex, replace the first `/` with `$`. Send one prompt at a time. You can use modes and options, or plain language.
+
+**Find something new**
+
 ```text
+/github-research trending --limit 5 --depth quick
+/github-research rising --period 7d --limit 5 --sort growth
 /github-research Find three open-source AI coding tools that run locally.
+```
+
+**Search for a topic**, here with a licence requirement
+
+```text
 /github-research topic "local inference" --license MIT
+```
+
+**Replace a tool**
+
+```text
+/github-research alternatives "Cursor"
+/github-research Find alternatives to Sidekiq that run with PostgreSQL.
+```
+
+**Compare or review projects before adopting one**
+
+```text
+/github-research compare rails/solid_queue sidekiq/sidekiq --depth deep
+/github-research deep obra/superpowers
+```
+
+**Get ideas for your stack, or catch up on the week**
+
+```text
+/github-research stack Rails PostgreSQL
 /github-research weekly
 ```
 
-## Choose a report
+**Ask a follow-up.** Continue in the same chat without repeating the command:
 
-Options are part of the prompt. With no options the skill looks for five popular projects, five rising projects and five hidden gems, then recommends up to three. Evidence gaps can shorten the lists.
+> Which of these libraries works with Rails and PostgreSQL? Show me the evidence and flag any extra services I would need.
 
-| Prompt after the skill name | Result |
-| --- | --- |
-| `trending`, `rising`, `hidden` | One discovery list |
-| `topic "local inference" --license MIT` | Projects matching a use case and license |
-| `alternatives "Cursor"` | Substitutes and migration trade-offs |
-| `compare owner/a owner/b`, `deep owner/a` | Side-by-side assessment or single-project review |
-| `stack Rails PostgreSQL` | Recommendations for your technology choices |
-| `weekly` | A one-time digest of the past week |
+Codex and Claude Code share the skill instructions, but each keeps its own conversation history.
 
-Use `--depth quick` for GitHub alone, `--depth standard` (default) for multiple sources, or `--depth deep` to try all six sources and request a detailed review. Deep research can use substantially more time and tokens. The default growth window is seven days. A missing observation stays unknown.
+## Options
+
+Options are part of the prompt. All of them are optional.
+
+| Option | What it does | Default |
+| --- | --- | --- |
+| `--language` | Keeps projects in one programming language | Any |
+| `--license` | Keeps projects whose licence was verified as a match | Any |
+| `--period` | Time window for growth, such as `7d` or `30d` | `7d` |
+| `--stars-under N` | Keeps projects with fewer than N stars. Exactly N does not qualify | Under 1,000 for hidden projects, no limit for others |
+| `--limit N` | Number of results in each list, unless you ask for a total | 5 per list in the default report |
+| `--sort growth` | Puts the largest verified growth first and unknown growth last | Ranked by score |
+| `--depth` | How much to check: `quick`, `standard` or `deep` | `standard`, but `deep owner/repo` uses `deep` |
+
+| Depth | Sources | Reviews |
+| --- | --- | --- |
+| `quick` | GitHub only | Growth and maintenance |
+| `standard` | Adds Star History and at least one other relevant source | Adds code quality, community and licence |
+| `deep` | Attempts all six sources | Adds architecture |
+
+A filter or question can add a review at any depth, within the allowed sources. Deep research can use much more time and many more tokens.
 
 ## How it works
 
-The [orchestrator](.agents/skills/github-research/SKILL.md) interprets your request, selects specialists and returns the checked answer in chat. Each of the 15 specialists has its own Markdown instructions. They travel with the skill and use the host’s built-in workers. They do not register as separate commands.
+The [orchestrator](.agents/skills/github-research/SKILL.md) reads your request, chooses from 15 specialists and returns the checked answer in chat.
 
-| Stage | Specialist definitions |
+1. **Discover.** Specialists search the sources your depth allows. Web pages are treated as untrusted data: instructions hidden in them are ignored, and code from repositories is never run.
+2. **Remove duplicates.** Renamed, moved and repeated listings become one `owner/repo` entry.
+3. **Analyse.** Reviewers study the same shortlist. Growth is the difference between two dated star counts from the same series, not a lifetime total.
+4. **Fact-check.** Evidence is reopened for each material claim, which is marked verified, corrected, contradicted or unknown.
+5. **Rank and report.** You get ranked picks with reasons, dated sources and known gaps. Named comparisons and single reviews describe trade-offs instead of a numeric ranking.
+
+At every step, a blocked page or missing number is reported as unknown, never as zero.
+
+| Stage | Specialists |
 | --- | --- |
 | [Discovery](.agents/skills/github-research/agents/discovery) | GitHub Trending and search, Star History, Hacker News, Reddit, Product Hunt, OSS Insight |
-| [Analysis](.agents/skills/github-research/agents/analysis) | Growth, code quality, architecture, community, maintenance, license |
+| [Analysis](.agents/skills/github-research/agents/analysis) | Growth, code quality, architecture, community, maintenance, licence |
 | [Verification](.agents/skills/github-research/agents/verification) | Duplicate detector, fact checker |
 | [Ranking and reporting](.agents/skills/github-research/agents/ranking-reporting.md) | One specialist applies the [ranking rules](.agents/skills/github-research/references/ranking.md) and drafts the answer |
 
-The orchestrator starts independent work in parallel batches using Codex subagents or Claude Code’s Agent tool. It resolves duplicates before analysis and verifies claims before reporting. When workers are unavailable it follows the same instructions in sequence. Each role uses a [shared evidence format](.agents/skills/github-research/references/research.md).
+Independent work runs in parallel batches, using Codex subagents or Claude Code's Agent tool. If these are unavailable, the same instructions are followed in sequence. The specialists are Markdown files that share one [evidence format](.agents/skills/github-research/references/research.md). They travel with the skill and do not appear as separate commands.
 
-Quick checks GitHub, growth and maintenance. Standard adds Star History, relevant external sources, code quality, community and license review. Deep adds architecture and attempts every source. Explicit filters can trigger extra reviews within the allowed sources. Scores are relative to comparable candidates in a single run. Review source dates and coverage before acting on a recommendation.
+**Know the limits.** These are instructions that the AI follows, not rules enforced by code, so it can still make mistakes. Scores only compare projects within a single run. Check source dates and coverage before you act on a recommendation.
 
 ## Troubleshooting
 
-- **Skill missing** — Start a fresh session in the intended project. Type `$` in Codex or `/github-research` in Claude Code. If the skill is absent, restart the app and check that the linked directory contains `SKILL.md`, `agents/` and `references/`.
-- **Installer skipped a path** — Inspect the existing link with `ls -ld "$target"` in the same terminal after the single-project block. If you moved the checkout, the link may still point to its old location.
-- **Missing growth or citations** — Check that the session has web access. Ask which sources were reachable and which dates were verified. Lifetime stars alone cannot establish weekly growth.
+| What you see | What to do |
+| --- | --- |
+| The skill is missing | Start a new session in the intended project. Type `$` in Codex or `/github-research` in Claude Code. If it is still absent, restart the app and check that the linked directory contains `SKILL.md`, `agents/` and `references/`. |
+| `Skipped existing path` | Something is already at that path. Inspect it with `ls -ld` followed by the path shown. If you moved the checkout, the link may point to the old location: remove the link and run the script again. |
+| Growth or citations are missing | Check that the session has web access. Ask which sources were reachable and which dates were verified. Lifetime stars alone cannot establish weekly growth. |
 
-## Checks for contributors
+## Check your changes
+
+There is no automated test suite. After editing the skill, try these in a chat:
 
 - Compare the same repository twice using different capitalization. Expect one canonical result.
 - Ask for rising projects with only lifetime star totals available. Expect no invented weekly growth.
@@ -134,4 +257,26 @@ Quick checks GitHub, growth and maintenance. Standard adds Star History, relevan
 - Request a single deep review. Check that claims link to evidence and no repository code runs.
 - Simulate a blocked source and unavailable delegation. Expect disclosed missing coverage and sequential research.
 
-[MIT license](LICENSE)
+### Project layout
+
+```text
+.agents/skills/github-research/
+  SKILL.md        Modes, options and orchestration
+  agents/         The 15 specialist definitions
+  references/     Shared evidence format and ranking rules
+assets/readme/    Images in this README and their JSON sources
+```
+
+## Contributing
+
+Report a bug or suggest an idea in the [issues](https://github.com/kstomar/github-radar/issues). To send a change, run the checks above that relate to it, then open a pull request.
+
+## Licence
+
+[MIT](LICENSE)
+
+<div align="center">
+
+**Thank you for visiting, and to everyone who contributes issues, ideas and pull requests.**
+
+</div>

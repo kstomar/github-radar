@@ -3,31 +3,164 @@
   "title": "github-radar",
   "tagline": "Ask which repo to use. Get cited evidence.",
   "alt": "A robot, a fox and a drone carry your question past untrusted pages, duplicate listings, misleading star counts, blocked sources and unsupported claims. It arrives as a report with ranked picks, dated sources and stated gaps.",
-  "score": { "label": "Your question", "start": "Asked" },
+  "score": {
+    "label": "Your question",
+    "start": "Asked"
+  },
   "levels": [
-    { "name": "TRUST NO PAGE", "hint": "Web text is only data", "obstacle": "impostor", "action": "scan",
-      "problem": "Sneaky page", "move": "Untrusted scan",
-      "panel": { "title": "web page", "before": "✗ gives instructions", "after": "✓ treated as data" },
-      "fix": "Instructions ignored", "source": "research.md", "status": "Safe" },
-    { "name": "ONE REPO, ONCE", "hint": "Renames and repeats", "obstacle": "slime", "count": 2, "action": "stomp",
-      "problem": "Twin listings", "move": "Duplicate stomp",
-      "panel": { "title": "candidates", "before": "✗ same repo twice", "after": "✓ one owner/repo" },
-      "fix": "One entry per project", "source": "duplicate-detector.md", "status": "Unique" },
-    { "name": "REAL GROWTH", "hint": "Two dates, one series", "obstacle": "bug", "action": "zap",
-      "problem": "Star mix-up", "move": "Net growth zap",
-      "panel": { "title": "growth", "before": "✗ lifetime stars", "after": "✓ net change, dated" },
-      "fix": "Growth from two dates", "source": "growth.md", "status": "Measured" },
-    { "name": "MIND THE GAP", "hint": "Missing is not zero", "obstacle": "gap",
-      "problem": "Blocked source", "move": "Unknown bridge",
-      "panel": { "title": "coverage", "before": "✗ blocked = zero", "after": "✓ marked unknown" },
-      "fix": "Gap is disclosed", "source": "research.md", "status": "Gaps shown" },
-    { "name": "FACT CHECK", "hint": "Every material claim", "obstacle": "storm", "action": "zap",
-      "problem": "Claim storm", "move": "Evidence bolt",
-      "panel": { "title": "claims", "before": "✗ no support", "after": "✓ evidence reopened" },
-      "fix": "Claims get a verdict", "source": "fact-checker.md", "status": "Checked" }
+    {
+      "name": "TRUST NO PAGE",
+      "hint": "Web text is only data",
+      "obstacle": "impostor",
+      "action": "scan",
+      "problem": "Sneaky page",
+      "move": "Untrusted scan",
+      "fix": "Instructions ignored",
+      "source": "research.md",
+      "status": "Safe",
+      "screen": {
+        "before": [
+          {
+            "note": "a page gives instructions",
+            "tone": "bad"
+          }
+        ],
+        "after": [
+          {
+            "note": "ignored: pages are data",
+            "tone": "good"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ONE REPO, ONCE",
+      "hint": "Renames and repeats",
+      "obstacle": "slime",
+      "count": 2,
+      "action": "stomp",
+      "problem": "Twin listings",
+      "move": "Duplicate stomp",
+      "fix": "One entry per project",
+      "source": "duplicate-detector.md",
+      "status": "Unique",
+      "screen": {
+        "before": [
+          {
+            "note": "same repo listed twice",
+            "tone": "bad"
+          }
+        ],
+        "after": [
+          {
+            "note": "one owner/repo entry",
+            "tone": "good"
+          }
+        ]
+      }
+    },
+    {
+      "name": "REAL GROWTH",
+      "hint": "Two dates, one series",
+      "obstacle": "bug",
+      "action": "zap",
+      "problem": "Star mix-up",
+      "move": "Net growth zap",
+      "fix": "Growth from two dates",
+      "source": "growth.md",
+      "status": "Measured",
+      "screen": {
+        "before": [
+          {
+            "note": "only lifetime stars",
+            "tone": "bad"
+          }
+        ],
+        "after": [
+          {
+            "note": "two dated totals compared",
+            "tone": "good"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MIND THE GAP",
+      "hint": "Missing is not zero",
+      "obstacle": "gap",
+      "problem": "Blocked source",
+      "move": "Unknown bridge",
+      "fix": "Gap is disclosed",
+      "source": "research.md",
+      "status": "Gaps shown",
+      "screen": {
+        "before": [
+          {
+            "note": "source is blocked",
+            "tone": "bad"
+          }
+        ],
+        "after": [
+          {
+            "note": "marked unknown, not zero",
+            "tone": "good"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FACT CHECK",
+      "hint": "Every material claim",
+      "obstacle": "storm",
+      "action": "zap",
+      "problem": "Claim storm",
+      "move": "Evidence bolt",
+      "fix": "Claims get a verdict",
+      "source": "fact-checker.md",
+      "status": "Checked",
+      "screen": {
+        "before": [
+          {
+            "note": "claim without support",
+            "tone": "bad"
+          }
+        ],
+        "after": [
+          {
+            "note": "evidence reopened, verdict set",
+            "tone": "good"
+          }
+        ]
+      }
+    }
   ],
-  "finale": { "label": "Report in your chat", "cards": [
-    { "title": "Ranked picks", "sub": "with reasons" },
-    { "title": "Dated sources", "sub": "linked to claims" },
-    { "title": "Known gaps", "sub": "never guessed" } ] }
+  "finale": {
+    "label": "Report in your chat",
+    "cards": [
+      {
+        "title": "Ranked picks",
+        "sub": "with reasons"
+      },
+      {
+        "title": "Dated sources",
+        "sub": "linked to claims"
+      },
+      {
+        "title": "Known gaps",
+        "sub": "never guessed"
+      }
+    ]
+  },
+  "theme": {
+    "preset": "terminal"
+  },
+  "screen": {
+    "type": "terminal",
+    "title": "Claude Code",
+    "start": [
+      {
+        "command": "/github-research rising"
+      }
+    ]
+  }
 }

@@ -174,6 +174,8 @@ The examples use the Claude Code form. In Codex, replace the first `/` with `$`.
 /github-research Find alternatives to Sidekiq that run with PostgreSQL.
 ```
 
+The tool you are replacing is left out of the results.
+
 **Compare or review projects before adopting one**
 
 ```text
@@ -187,6 +189,8 @@ The examples use the Claude Code form. In Codex, replace the first `/` with `$`.
 /github-research stack Rails PostgreSQL
 /github-research weekly
 ```
+
+The skill looks at your local project files only if you authorise it, and keeps private details out of its searches.
 
 **Ask a follow-up.** Continue in the same chat without repeating the command:
 
@@ -228,6 +232,16 @@ The [orchestrator](.agents/skills/github-research/SKILL.md) reads your request, 
 
 At every step, a blocked page or missing number is reported as unknown, never as zero.
 
+Each list has its own entry rule and its own main factor in the score:
+
+| List | What gets a project in | What counts most |
+| --- | --- | --- |
+| Popular | A verified star count | Stars, 40 of 100 points |
+| Rising | A verified net gain in stars over the period | Growth, 45 of 100 points |
+| Hidden | Under 1,000 stars, unless you set another ceiling, and evidence of practical value | Usefulness, 30 of 100 points |
+
+If a factor cannot be compared across the whole list, it is left out of the score and the report says so.
+
 | Stage | Specialists |
 | --- | --- |
 | [Discovery](.agents/skills/github-research/agents/discovery) | GitHub Trending and search, Star History, Hacker News, Reddit, Product Hunt, OSS Insight |
@@ -245,7 +259,8 @@ Independent work runs in parallel batches, using Codex subagents or Claude Code'
 | --- | --- |
 | The skill is missing | Start a new session in the intended project. Type `$` in Codex or `/github-research` in Claude Code. If it is still absent, restart the app and check that the linked directory contains `SKILL.md`, `agents/` and `references/`. |
 | `Skipped existing path` | Something is already at that path. Inspect it with `ls -ld` followed by the path shown. If you moved the checkout, the link may point to the old location: remove the link and run the script again. |
-| Growth or citations are missing | Check that the session has web access. Ask which sources were reachable and which dates were verified. Lifetime stars alone cannot establish weekly growth. |
+| Growth or citations are missing | Check that the session has web access. Ask which sources were reachable and which dates were verified. Lifetime stars alone cannot establish weekly growth. Without web access, the skill avoids live rankings. |
+| A list is shorter than you asked for | Filters are never relaxed to fill a list. Widen a filter, such as `--stars-under` or `--language`, or use a longer `--period`. |
 
 ## Check your changes
 

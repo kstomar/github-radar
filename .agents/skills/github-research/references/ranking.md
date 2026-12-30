@@ -4,9 +4,9 @@ Resolve redirects and deduplicate by canonical `owner/repo`. For discovery, appl
 
 ## Build comparable evidence
 
-- Use current GitHub stars and **absolute stars gained over 7 days** by default. Prefer the difference between dated totals. Label gross additions separately and compare only like measurements with matching windows and cutoffs. A trending position alone gives no star delta. Keep measured losses and zeros. Mark missing data unknown.
+- Use current GitHub stars and **net change in star count over 7 days** by default. Prefer the difference between dated totals. Label gross additions separately and compare only like measurements with matching windows and cutoffs. A trending position alone gives no star delta. Keep measured losses and zeros. Mark missing data unknown.
 - Normalize within each eligible group before selection. For a single repository, skip percentiles and give a qualitative assessment. Convert stars and growth separately to 0–100 using `100 × (number below + (number tied including self − 1) / 2) / (count − 1)`. Ties share the midpoint. Omit metrics with fewer than two observations and flag small samples.
-- The parent reporter assesses usefulness from the collected evidence. Assess each dimension below against the same use case. Award 25 points per verified criterion met, up to 100. Give zero for a checked failure. If a criterion cannot be checked, mark the dimension unknown. Cite the evidence behind judgments.
+- The ranking and reporting specialist assesses usefulness from the collected evidence. Assess each dimension below against the same use case. Award 25 points per verified criterion met, up to 100. Give zero for a checked failure. If a criterion cannot be checked, mark the dimension unknown. Cite the evidence behind judgments.
 
 | Dimension | Four criteria |
 | --- | --- |
@@ -25,7 +25,7 @@ Use the requested activity horizon or disclose a consistent default of 90 days f
 | Rising | 5 | 45 | 10 | 15 | 15 | 10 |
 | Hidden | 0 | 15 | 25 | 20 | 10 | 30 |
 
-Popular requires verified stars. Rising requires measured positive growth. Hidden requires fewer than 1,000 stars unless the user overrides that ceiling, plus evidence of practical value. Apply explicit filters even when they leave a category empty.
+Popular requires verified stars. Rising requires a verified positive net change over the requested window. Gross additions alone cannot qualify a repository. Hidden requires fewer than 1,000 stars unless the user overrides that ceiling, plus evidence of practical value. Apply explicit filters even when they leave a category empty.
 
 - `trending` uses Popular weights after verifying dated attention.
 - `topic`, `alternatives` and `stack` prioritize relevance. Group direct matches ahead of partial matches and use Hidden weights within each relevance group for their emphasis on usefulness. The Hidden star ceiling does not apply to these modes. Explain the fit and any compromises.

@@ -22,7 +22,7 @@ The answer appears in the conversation where you asked. Look for repository link
 
 The two apps share the skill instructions. Each keeps its own conversation history.
 
-**Compatibility.** Codex detected the project skill, and a manual GitHub-only comparison was tested. Full six-source research and Claude Code execution remain unverified. The delegation instructions target Codex. In Claude Code, ask for sequential research if parallel delegation is unavailable.
+**Compatibility.** Codex detected the project skill, and a manual GitHub-only comparison was tested. Full six-source research and Claude Code execution remain unverified. The skill includes delegation instructions for both apps and falls back to sequential research when delegation is unavailable.
 
 ## Installation
 
@@ -107,13 +107,22 @@ Use `--depth quick` for GitHub alone, `--depth standard` (default) for multiple 
 
 ## How it works
 
-The [skill](.agents/skills/github-research/SKILL.md) assigns [research roles](.agents/skills/github-research/references/research.md) to built-in Codex agents in batches or performs them sequentially. The parent verifies the shortlist and applies the [ranking rules](.agents/skills/github-research/references/ranking.md). Scores are relative to comparable candidates in a single run. Review source dates and coverage before acting on a recommendation.
+The [orchestrator](.agents/skills/github-research/SKILL.md) interprets your request, selects specialists and returns the checked answer in chat. Each of the 15 specialists has its own Markdown instructions. They travel with the skill and use the host’s built-in workers. They do not register as separate commands.
 
-Discovery covers GitHub Trending and search, Star History, Hacker News, Reddit, Product Hunt and OSS Insight. The reviewers check growth, quality, architecture, community, maintenance and licensing. Verification merges duplicate repositories and checks claims against original sources before ranking.
+| Stage | Specialist definitions |
+| --- | --- |
+| [Discovery](.agents/skills/github-research/agents/discovery) | GitHub Trending and search, Star History, Hacker News, Reddit, Product Hunt, OSS Insight |
+| [Analysis](.agents/skills/github-research/agents/analysis) | Growth, code quality, architecture, community, maintenance, license |
+| [Verification](.agents/skills/github-research/agents/verification) | Duplicate detector, fact checker |
+| [Ranking and reporting](.agents/skills/github-research/agents/ranking-reporting.md) | One specialist applies the [ranking rules](.agents/skills/github-research/references/ranking.md) and drafts the answer |
+
+The orchestrator starts independent work in parallel batches using Codex subagents or Claude Code’s Agent tool. It resolves duplicates before analysis and verifies claims before reporting. When workers are unavailable it follows the same instructions in sequence. Each role uses a [shared evidence format](.agents/skills/github-research/references/research.md).
+
+Quick checks GitHub, growth and maintenance. Standard adds Star History, relevant external sources, code quality, community and license review. Deep adds architecture and attempts every source. Explicit filters can trigger extra reviews within the allowed sources. Scores are relative to comparable candidates in a single run. Review source dates and coverage before acting on a recommendation.
 
 ## Troubleshooting
 
-- **Skill missing** — Start a fresh session in the intended project. Type `$` in Codex or `/github-research` in Claude Code. If the skill is absent, restart the app and check that the linked directory contains `SKILL.md` and `references/`.
+- **Skill missing** — Start a fresh session in the intended project. Type `$` in Codex or `/github-research` in Claude Code. If the skill is absent, restart the app and check that the linked directory contains `SKILL.md`, `agents/` and `references/`.
 - **Installer skipped a path** — Inspect the existing link with `ls -ld "$target"` in the same terminal after the single-project block. If you moved the checkout, the link may still point to its old location.
 - **Missing growth or citations** — Check that the session has web access. Ask which sources were reachable and which dates were verified. Lifetime stars alone cannot establish weekly growth.
 
